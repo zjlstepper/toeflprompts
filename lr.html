@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL 2026 Prompt Architect by 老郑@留学工坊</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        /* Custom scrollbar for long dropdowns */
+        select option {
+            padding: 8px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-indigo-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-headset text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight">TOEFL 2026 Prompt Architect-Listen and Repeat by 老郑@留学工坊
+            
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                     <button onclick="loadLegacyPreset()" class="text-xs bg-indigo-500 hover:bg-indigo-400 text-white px-3 py-1 rounded border border-indigo-400 transition-colors hidden sm:inline-flex items-center">
+                        <i class="fa-solid fa-bolt mr-1"></i> Load Legacy Preset
+                    </button>
+                    <div class="text-xs font-medium bg-indigo-700 px-3 py-1 rounded-full text-indigo-100">
+                        Listen & Repeat Task
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- LEFT PANEL: Configuration -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Section 1: Core Context -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+                        <h2 class="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-indigo-500"></i> Context & Setting
+                        </h2>
+                        <!-- Comprehensive Scenario Loader -->
+                        <div class="relative w-full sm:w-auto">
+                            <select onchange="loadScenarioPreset(this.value)" class="w-full sm:w-64 text-xs bg-slate-100 border border-slate-300 text-slate-700 rounded py-1.5 pl-2 pr-6 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer font-medium">
+                                <option value="">Quick Load Scenario...</option>
+                                
+                                <optgroup label="Campus & Education">
+                                    <option value="campus_dorm">Dormitory / Housing</option>
+                                    <option value="campus_library">University Library</option>
+                                    <option value="campus_lab">Science Lab (Chemistry/Bio)</option>
+                                    <option value="campus_dining">Dining Hall / Cafeteria</option>
+                                    <option value="campus_career">Career Center</option>
+                                    <option value="campus_health">Campus Health Center</option>
+                                    <option value="campus_tech">IT Help Desk / Computer Lab</option>
+                                    <option value="campus_admin">Registrar / Financial Aid</option>
+                                    <option value="campus_event">Graduation / Orientation</option>
+                                </optgroup>
+
+                                <optgroup label="Travel & Transport">
+                                    <option value="travel_airport_checkin">Airport Check-in</option>
+                                    <option value="travel_airport_security">Airport Security</option>
+                                    <option value="travel_hotel">Hotel Front Desk</option>
+                                    <option value="travel_train">Train Station / Platform</option>
+                                    <option value="travel_rental">Car Rental Agency</option>
+                                    <option value="travel_cruise">Cruise Ship</option>
+                                    <option value="travel_subway">Subway / Metro Station</option>
+                                </optgroup>
+
+                                <optgroup label="Retail & Shopping">
+                                    <option value="retail_coffee">Coffee Shop / Cafe</option>
+                                    <option value="retail_grocery">Supermarket</option>
+                                    <option value="retail_clothing">Clothing Boutique</option>
+                                    <option value="retail_electronics">Electronics Store</option>
+                                    <option value="retail_bookstore">Bookstore (Retail)</option>
+                                    <option value="retail_pharmacy">Pharmacy</option>
+                                    <option value="retail_bakery">Bakery</option>
+                                    <option value="retail_hardware">Hardware / DIY Store</option>
+                                    <option value="retail_pet">Pet Supply Shop</option>
+                                </optgroup>
+
+                                <optgroup label="Arts, Culture & Leisure">
+                                    <option value="leisure_museum">Museum (Art/History)</option>
+                                    <option value="leisure_zoo">Zoo / Safari Park</option>
+                                    <option value="leisure_cinema">Movie Theater</option>
+                                    <option value="leisure_gallery">Art Gallery</option>
+                                    <option value="leisure_tour">City Tour Guide</option>
+                                    <option value="leisure_theme_park">Theme Park / Amusement</option>
+                                    <option value="leisure_aquarium">Aquarium</option>
+                                    <option value="leisure_concert">Concert Hall / Theater</option>
+                                </optgroup>
+
+                                <optgroup label="Health & Wellness">
+                                    <option value="health_doctor">Doctor's Reception</option>
+                                    <option value="health_dentist">Dentist's Office</option>
+                                    <option value="health_vet">Veterinary Clinic</option>
+                                    <option value="health_gym">Gym / Fitness Center</option>
+                                    <option value="health_spa">Spa / Massage Therapy</option>
+                                    <option value="health_optometry">Optometrist / Eye Care</option>
+                                </optgroup>
+
+                                <optgroup label="Daily Services">
+                                    <option value="service_bank">Bank (Teller/Loan)</option>
+                                    <option value="service_post">Post Office</option>
+                                    <option value="service_govt">Gov Office / City Hall</option>
+                                    <option value="service_auto">Auto Repair / Mechanic</option>
+                                    <option value="service_realestate">Real Estate Open House</option>
+                                </optgroup>
+
+                                <optgroup label="Professional & Corporate">
+                                    <option value="corp_reception">Office Reception</option>
+                                    <option value="corp_conference">Conference Registration</option>
+                                    <option value="corp_support">Tech Support (Phone)</option>
+                                </optgroup>
+
+                                <optgroup label="Digital Interfaces">
+                                    <option value="dig_portal">Student Web Portal</option>
+                                    <option value="dig_kiosk">Self-Service Kiosk (Airport/Food)</option>
+                                    <option value="dig_atm">ATM Interface</option>
+                                    <option value="dig_lms">Learning Management System</option>
+                                    <option value="dig_app">Mobile App Navigation</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Category -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Prompt Category</label>
+                            <select id="categorySelect" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none shadow-sm transition-all" onchange="updateCustomTopic()">
+                                <option value="Daily Services">Daily Services (Bank, Gym, Mall)</option>
+                                <option value="Campus Life">Campus Life (Dorms, Library, Labs)</option>
+                                <option value="Travel & Transport">Travel (Airport, Train, Hotel)</option>
+                                <option value="Culture & Leisure">Culture (Museum, Zoo, Gallery)</option>
+                                <option value="Custom">Custom Topic...</option>
+                            </select>
+                        </div>
+
+                        <div id="customTopicContainer" class="hidden">
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Specific Topic</label>
+                            <input type="text" id="customTopicInput" placeholder="e.g. Dentistry Clinic, Space Station" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Role & Audience -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Action</label>
+                                <select id="roleSelect" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-indigo-500 outline-none shadow-sm" onchange="updateCustomAction()">
+                                    <option value="assist">assist</option>
+                                    <option value="support">support</option>
+                                    <option value="guide">guide</option>
+                                    <option value="welcome">welcome</option>
+                                    <option value="serve">serve</option>
+                                    <option value="instruct">instruct (how to use)</option>
+                                    <option value="register">register</option>
+                                    <option value="Custom">Custom Action...</option>
+                                </select>
+                                <div id="customActionContainer" class="hidden mt-2">
+                                    <input type="text" id="customActionInput" placeholder="e.g. explain, warn, remind" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-indigo-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Audience</label>
+                                <select id="audienceSelect" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-indigo-500 outline-none shadow-sm" onchange="updateCustomAudience()">
+                                    <option value="customers">customers</option>
+                                    <option value="students">students</option>
+                                    <option value="visitors">visitors</option>
+                                    <option value="guests">guests</option>
+                                    <option value="passengers">passengers</option>
+                                    <option value="patients">patients</option>
+                                    <option value="users">users</option>
+                                    <option value="attendees">attendees</option>
+                                    <option value="Custom">Custom Audience...</option>
+                                </select>
+                                <div id="customAudienceContainer" class="hidden mt-2">
+                                    <input type="text" id="customAudienceInput" placeholder="e.g. first-year students" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-indigo-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trainer Gender -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Trainer Gender (Introduction)</label>
+                            <select id="trainerGender" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm focus:ring-indigo-500 outline-none shadow-sm">
+                                <option value="he">Male ("repeat what he says")</option>
+                                <option value="she">Female ("repeat what she says")</option>
+                                <option value="they">Neutral ("repeat what they say")</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: The Ladder (Structure) -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-sort-amount-up text-indigo-500"></i> Sentence Architecture
+                        </h2>
+                        <button onclick="resetLadder()" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium">Reset Default</button>
+                    </div>
+                    
+                    <p class="text-xs text-slate-500 mb-4 bg-slate-50 p-3 rounded border border-slate-100">
+                        Customize the grammar focus and word count range for each sentence.
+                    </p>
+
+                    <div class="space-y-3" id="ladderContainer">
+                        <!-- Sentences 1-7 injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Section 3: Global Grammar & Style Targets -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h2 class="text-lg font-semibold text-slate-800 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-check-double text-indigo-500"></i> Grammar & Style Constraints
+                    </h2>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Required Elements</div>
+                        <label class="flex items-center gap-2 text-sm text-slate-700">
+                            <input type="checkbox" class="grammar-check rounded text-indigo-600 focus:ring-indigo-500" value="Include place phrases with prepositions" checked>
+                            Place phrases with prepositions
+                        </label>
+                        <label class="flex items-center gap-2 text-sm text-slate-700">
+                            <input type="checkbox" class="grammar-check rounded text-indigo-600 focus:ring-indigo-500" value="Use plural nouns & descriptive noun phrases" checked>
+                            Plural nouns & descriptive phrases
+                        </label>
+                        <label class="flex items-center gap-2 text-sm text-slate-700">
+                            <input type="checkbox" class="grammar-check rounded text-indigo-600 focus:ring-indigo-500" value="Use polite directives & softeners" checked>
+                            Polite directives & softeners
+                        </label>
+                        <label class="flex items-center gap-2 text-sm text-slate-700">
+                            <input type="checkbox" class="grammar-check rounded text-indigo-600 focus:ring-indigo-500" value="Include at least one complex sentence opener" checked>
+                            Complex sentence opener
+                        </label>
+                         <label class="flex items-center gap-2 text-sm text-slate-700">
+                            <input type="checkbox" class="grammar-check rounded text-indigo-600 focus:ring-indigo-500" value="Include at least one relative/embedded clause near the end" checked>
+                            Relative/embedded clause (end)
+                        </label>
+                    </div>
+
+                    <div class="space-y-3 border-t border-slate-100 pt-3">
+                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Safety & Tone</div>
+                         <label class="flex items-center gap-2 text-sm text-slate-700">
+                            <input type="checkbox" class="style-check rounded text-red-500 focus:ring-red-500" value="No slang, idioms, sarcasm, or humor" checked>
+                            No slang/idioms/sarcasm
+                        </label>
+                        <label class="flex items-center gap-2 text-sm text-slate-700">
+                            <input type="checkbox" class="style-check rounded text-red-500 focus:ring-red-500" value="No medical emergencies, graphic details, or unsafe content" checked>
+                            No emergencies/graphic content
+                        </label>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-100">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Additional Custom Rules</label>
+                        <textarea id="customInstructions" rows="2" class="w-full rounded-lg border-slate-300 border p-3 text-sm focus:ring-indigo-500" placeholder="e.g. Use British spelling, Focus on biology terms..."></textarea>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL: Preview & Output -->
+            <div class="lg:col-span-7 flex flex-col h-full">
+                <div class="sticky top-24 space-y-4">
+                    
+                    <!-- Preview Card -->
+                    <div class="bg-slate-900 rounded-xl shadow-2xl overflow-hidden flex flex-col h-[calc(100vh-8rem)]">
+                        <!-- Toolbar -->
+                        <div class="bg-slate-800 px-4 py-3 border-b border-slate-700 flex justify-between items-center">
+                            <span class="text-slate-300 font-mono text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-terminal text-green-400"></i> AI_Instruction_Prompt.txt
+                            </span>
+                            <div class="flex gap-2">
+                                <button onclick="copyToClipboard()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-3 py-1.5 rounded transition-colors flex items-center gap-2 font-medium">
+                                    <i class="fa-regular fa-copy"></i> Copy Prompt
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Editor Area -->
+                        <div class="flex-1 p-6 overflow-y-auto font-mono text-sm leading-relaxed text-slate-300 bg-slate-900" id="promptOutput">
+                            <!-- Prompt generates here -->
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- DATA & CONFIG ---
+        
+        const sentenceTypes = [
+            { id: 'greeting', label: 'Greeting / Scenario', desc: 'Short welcome or key feature', min: 4, max: 6, archetype: 'Welcome to the [place].' },
+            { id: 'direction', label: 'Simple Location/Nav', desc: 'Simple spatial direction', min: 6, max: 9, archetype: 'The [facility] is straight ahead.' },
+            { id: 'feature', label: 'Facility Info / Service', desc: 'Basic info or availability', min: 6, max: 9, archetype: 'This desk handles [service] for guests.' },
+            { id: 'rule', label: 'Policy / Rule', desc: 'Modal verbs: must, please, do not', min: 7, max: 10, archetype: 'Please keep your [noun] quiet at all times.' },
+            { id: 'recommendation', label: 'Tip / Upsell', desc: 'Helpful tip or suggestion', min: 7, max: 10, archetype: 'We recommend using the app for faster service.' },
+            { id: 'prerequisite', label: 'Operational Step', desc: 'Procedural step or prerequisite', min: 9, max: 13, archetype: 'Before you enter, please scan your badge at the gate.' },
+            { id: 'complex', label: 'Multi-clause Instruction', desc: 'Complex sentence', min: 10, max: 16, archetype: 'If you need help, speak to the staff located near the exit.' },
+            { id: 'list', label: 'Detailed List', desc: 'Listing multiple items', min: 9, max: 13, archetype: 'We offer X, Y, and Z for your convenience.' },
+            { id: 'passive', label: 'Passive Voice', desc: 'Object focus', min: 6, max: 10, archetype: 'Tickets must be purchased before entering the hall.' }
+        ];
+
+        // Initial Ladder Structure (Default)
+        const defaultStructureIds = [
+            'greeting', 
+            'direction', 
+            'feature', 
+            'rule', 
+            'recommendation', 
+            'prerequisite', 
+            'complex'
+        ];
+
+        // Comprehensive Scenario Presets
+        const scenarioPresets = {
+            // Campus & Education
+            'campus_dorm': { cat: 'Custom', topic: 'University Dormitory', role: 'assist', aud: 'residents', gender: 'he' },
+            'campus_library': { cat: 'Custom', topic: 'University Library', role: 'assist', aud: 'students', gender: 'she' },
+            'campus_lab': { cat: 'Custom', topic: 'Chemistry Laboratory', role: 'instruct', aud: 'students', gender: 'she' },
+            'campus_dining': { cat: 'Custom', topic: 'Campus Dining Hall', role: 'serve', aud: 'students', gender: 'he' },
+            'campus_career': { cat: 'Custom', topic: 'Career Services Center', role: 'assist', aud: 'job seekers', gender: 'she' },
+            'campus_health': { cat: 'Custom', topic: 'University Health Center', role: 'assist', aud: 'patients', gender: 'he' },
+            'campus_tech': { cat: 'Custom', topic: 'IT Help Desk', role: 'support', aud: 'students', gender: 'they' },
+            'campus_admin': { cat: 'Custom', topic: 'Registrar Office', role: 'assist', aud: 'students', gender: 'she' },
+            'campus_event': { cat: 'Custom', topic: 'Graduation Ceremony', role: 'guide', aud: 'guests', gender: 'he' },
+
+            // Travel & Transport
+            'travel_airport_checkin': { cat: 'Custom', topic: 'Airport Check-in', role: 'assist', aud: 'passengers', gender: 'she' },
+            'travel_airport_security': { cat: 'Custom', topic: 'Airport Security Checkpoint', role: 'instruct', aud: 'travelers', gender: 'he' },
+            'travel_hotel': { cat: 'Custom', topic: 'Hotel Front Desk', role: 'welcome', aud: 'guests', gender: 'he' },
+            'travel_train': { cat: 'Custom', topic: 'Train Station', role: 'assist', aud: 'passengers', gender: 'she' },
+            'travel_rental': { cat: 'Custom', topic: 'Car Rental Agency', role: 'assist', aud: 'customers', gender: 'he' },
+            'travel_cruise': { cat: 'Custom', topic: 'Cruise Ship Reception', role: 'welcome', aud: 'passengers', gender: 'she' },
+            'travel_subway': { cat: 'Custom', topic: 'Subway Station', role: 'assist', aud: 'commuters', gender: 'he' },
+
+            // Retail & Shopping
+            'retail_coffee': { cat: 'Custom', topic: 'Coffee Shop', role: 'serve', aud: 'customers', gender: 'he' },
+            'retail_grocery': { cat: 'Custom', topic: 'Supermarket Checkout', role: 'assist', aud: 'shoppers', gender: 'she' },
+            'retail_clothing': { cat: 'Custom', topic: 'Clothing Boutique', role: 'assist', aud: 'shoppers', gender: 'she' },
+            'retail_electronics': { cat: 'Custom', topic: 'Electronics Store', role: 'support', aud: 'customers', gender: 'they' },
+            'retail_bookstore': { cat: 'Custom', topic: 'Bookstore', role: 'assist', aud: 'readers', gender: 'he' },
+            'retail_pharmacy': { cat: 'Custom', topic: 'Pharmacy Counter', role: 'assist', aud: 'patients', gender: 'she' },
+            'retail_bakery': { cat: 'Custom', topic: 'Bakery', role: 'serve', aud: 'customers', gender: 'he' },
+            'retail_hardware': { cat: 'Custom', topic: 'Hardware Store', role: 'assist', aud: 'DIYers', gender: 'he' },
+            'retail_pet': { cat: 'Custom', topic: 'Pet Supply Store', role: 'assist', aud: 'pet owners', gender: 'she' },
+
+            // Arts, Culture & Leisure
+            'leisure_museum': { cat: 'Custom', topic: 'History Museum', role: 'guide', aud: 'visitors', gender: 'she' },
+            'leisure_zoo': { cat: 'Custom', topic: 'Zoo Entrance', role: 'welcome', aud: 'visitors', gender: 'he' },
+            'leisure_cinema': { cat: 'Custom', topic: 'Movie Theater', role: 'assist', aud: 'patrons', gender: 'she' },
+            'leisure_gallery': { cat: 'Custom', topic: 'Art Gallery', role: 'guide', aud: 'visitors', gender: 'he' },
+            'leisure_tour': { cat: 'Custom', topic: 'City Bus Tour', role: 'guide', aud: 'tourists', gender: 'she' },
+            'leisure_theme_park': { cat: 'Custom', topic: 'Theme Park Entrance', role: 'welcome', aud: 'guests', gender: 'he' },
+            'leisure_aquarium': { cat: 'Custom', topic: 'Aquarium', role: 'guide', aud: 'families', gender: 'she' },
+            'leisure_concert': { cat: 'Custom', topic: 'Concert Hall', role: 'assist', aud: 'attendees', gender: 'he' },
+
+            // Health & Wellness
+            'health_doctor': { cat: 'Custom', topic: 'Doctor Clinic Reception', role: 'assist', aud: 'patients', gender: 'she' },
+            'health_dentist': { cat: 'Custom', topic: 'Dentist Office', role: 'welcome', aud: 'patients', gender: 'he' },
+            'health_vet': { cat: 'Custom', topic: 'Veterinary Clinic', role: 'assist', aud: 'pet owners', gender: 'she' },
+            'health_gym': { cat: 'Custom', topic: 'Fitness Center', role: 'instruct', aud: 'members', gender: 'he' },
+            'health_spa': { cat: 'Custom', topic: 'Wellness Spa', role: 'welcome', aud: 'clients', gender: 'she' },
+            'health_optometry': { cat: 'Custom', topic: 'Optometrist Clinic', role: 'assist', aud: 'patients', gender: 'he' },
+
+            // Daily Services
+            'service_bank': { cat: 'Custom', topic: 'Bank Branch', role: 'assist', aud: 'clients', gender: 'she' },
+            'service_post': { cat: 'Custom', topic: 'Post Office', role: 'assist', aud: 'customers', gender: 'he' },
+            'service_govt': { cat: 'Custom', topic: 'City Hall Service Desk', role: 'assist', aud: 'residents', gender: 'she' },
+            'service_auto': { cat: 'Custom', topic: 'Auto Repair Shop', role: 'assist', aud: 'customers', gender: 'he' },
+            'service_realestate': { cat: 'Custom', topic: 'Open House Event', role: 'welcome', aud: 'buyers', gender: 'she' },
+
+            // Professional & Corporate
+            'corp_reception': { cat: 'Custom', topic: 'Corporate Office Reception', role: 'welcome', aud: 'visitors', gender: 'she' },
+            'corp_conference': { cat: 'Custom', topic: 'Professional Conference', role: 'register', aud: 'attendees', gender: 'he' },
+            'corp_support': { cat: 'Custom', topic: 'Tech Support Call Center', role: 'support', aud: 'users', gender: 'they' },
+
+            // Digital Interfaces
+            'dig_portal': { cat: 'Custom', topic: 'Student Web Portal', role: 'instruct', aud: 'students', gender: 'he' },
+            'dig_kiosk': { cat: 'Custom', topic: 'Self-Service Kiosk', role: 'instruct', aud: 'users', gender: 'she' },
+            'dig_atm': { cat: 'Custom', topic: 'ATM Interface', role: 'assist', aud: 'customers', gender: 'he' },
+            'dig_lms': { cat: 'Custom', topic: 'Learning Management System', role: 'instruct', aud: 'students', gender: 'she' },
+            'dig_app': { cat: 'Custom', topic: 'Mobile Navigation App', role: 'guide', aud: 'users', gender: 'they' }
+        };
+
+        // Initialize State
+        let currentLadder = defaultStructureIds.map(id => {
+            const t = sentenceTypes.find(type => type.id === id);
+            return { typeId: id, min: t.min, max: t.max };
+        });
+
+        // --- DOM ELEMENTS ---
+        const ladderContainer = document.getElementById('ladderContainer');
+        const outputDisplay = document.getElementById('promptOutput');
+        const customInstructionsInput = document.getElementById('customInstructions');
+        const categorySelect = document.getElementById('categorySelect');
+        const roleSelect = document.getElementById('roleSelect');
+        const customActionInput = document.getElementById('customActionInput');
+        const audienceSelect = document.getElementById('audienceSelect');
+        const customAudienceInput = document.getElementById('customAudienceInput');
+        const trainerGenderSelect = document.getElementById('trainerGender');
+        const customTopicInput = document.getElementById('customTopicInput');
+
+        // --- INITIALIZATION ---
+
+        function init() {
+            renderLadder();
+            generatePrompt();
+            
+            // Global Listeners
+            document.querySelectorAll('input, textarea, select').forEach(el => {
+                if(!el.onchange) { 
+                    el.addEventListener('input', generatePrompt);
+                    el.addEventListener('change', generatePrompt);
+                }
+            });
+        }
+
+        // --- PRESET LOGIC ---
+        function loadScenarioPreset(key) {
+            if (!key) return;
+            const data = scenarioPresets[key];
+            if (!data) return;
+
+            categorySelect.value = data.cat;
+            setActionValue(data.role);
+            setAudienceValue(data.aud);
+            trainerGenderSelect.value = data.gender;
+
+            updateCustomTopic(); 
+
+            if (data.cat === 'Custom' || data.topic) {
+                if (data.topic) {
+                     categorySelect.value = 'Custom';
+                     customTopicInput.value = data.topic;
+                } else {
+                     customTopicInput.value = data.topic;
+                }
+            }
+            updateCustomTopic();
+            generatePrompt();
+        }
+
+        // --- LADDER FUNCTIONS ---
+
+        function setActionValue(value) {
+            const presetValues = Array.from(roleSelect.options).map(option => option.value);
+            if (presetValues.includes(value)) {
+                roleSelect.value = value;
+                customActionInput.value = '';
+            } else {
+                roleSelect.value = 'Custom';
+                customActionInput.value = value;
+            }
+            updateCustomAction();
+        }
+
+        function setAudienceValue(value) {
+            const presetValues = Array.from(audienceSelect.options).map(option => option.value);
+            if (presetValues.includes(value)) {
+                audienceSelect.value = value;
+                customAudienceInput.value = '';
+            } else {
+                audienceSelect.value = 'Custom';
+                customAudienceInput.value = value;
+            }
+            updateCustomAudience();
+        }
+
+        function renderLadder() {
+            ladderContainer.innerHTML = '';
+            
+            currentLadder.forEach((step, index) => {
+                const sentenceNum = index + 1;
+                const typeDef = sentenceTypes.find(t => t.id === step.typeId) || sentenceTypes[0];
+
+                const div = document.createElement('div');
+                div.className = "flex items-start gap-3 bg-white p-3 rounded border border-slate-200 hover:border-indigo-300 transition-colors";
+                
+                div.innerHTML = `
+                    <div class="flex-shrink-0 w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center border border-slate-300 mt-1">
+                        ${sentenceNum}
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <select class="w-full text-sm font-medium text-slate-700 bg-transparent border-none focus:ring-0 p-0 cursor-pointer mb-1" 
+                                onchange="updateLadderType(${index}, this.value)">
+                            ${sentenceTypes.map(t => `
+                                <option value="${t.id}" ${t.id === step.typeId ? 'selected' : ''}>
+                                    ${t.label}
+                                </option>
+                            `).join('')}
+                        </select>
+                        <div class="text-xs text-slate-500 truncate" title="${typeDef.desc}">${typeDef.desc}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <input type="number" value="${step.min}" onchange="updateLadderRange(${index}, 'min', this.value)"
+                               class="w-10 text-center text-xs border border-slate-300 rounded py-1 focus:ring-1 focus:ring-indigo-500">
+                        <span class="text-slate-400 text-xs">-</span>
+                        <input type="number" value="${step.max}" onchange="updateLadderRange(${index}, 'max', this.value)"
+                               class="w-10 text-center text-xs border border-slate-300 rounded py-1 focus:ring-1 focus:ring-indigo-500">
+                    </div>
+                `;
+                ladderContainer.appendChild(div);
+            });
+        }
+
+        function updateLadderType(index, newTypeId) {
+            const newDef = sentenceTypes.find(t => t.id === newTypeId);
+            if (!newDef) return;
+            currentLadder[index] = {
+                ...currentLadder[index],
+                typeId: newTypeId
+            };
+            renderLadder();
+            generatePrompt();
+        }
+
+        function updateLadderRange(index, field, value) {
+            const val = parseInt(value) || 0;
+            if (field === 'min') currentLadder[index].min = val;
+            if (field === 'max') currentLadder[index].max = val;
+            generatePrompt();
+        }
+
+        function resetLadder() {
+            currentLadder = defaultStructureIds.map(id => {
+                const t = sentenceTypes.find(type => type.id === id);
+                return { typeId: id, min: t.min, max: t.max };
+            });
+            renderLadder();
+            generatePrompt();
+        }
+
+        function loadLegacyPreset() {
+            // Configuration from user's text prompt
+            const legacyConfig = [
+                { id: 'greeting', min: 4, max: 8 },
+                { id: 'direction', min: 5, max: 7 },
+                { id: 'feature', min: 8, max: 10 },
+                { id: 'rule', min: 8, max: 10 },
+                { id: 'recommendation', min: 8, max: 10 },
+                { id: 'prerequisite', min: 10, max: 14 },
+                { id: 'complex', min: 13, max: 16 }
+            ];
+
+            currentLadder = legacyConfig.map(cfg => {
+                const t = sentenceTypes.find(type => type.id === cfg.id); // Map to existing types
+                return { typeId: cfg.id, min: cfg.min, max: cfg.max };
+            });
+            
+            // Set Trainer gender to Male (Default in legacy)
+            trainerGenderSelect.value = 'he';
+            
+            renderLadder();
+            generatePrompt();
+        }
+
+        function updateCustomTopic() {
+            const container = document.getElementById('customTopicContainer');
+            if (categorySelect.value === 'Custom') {
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+            }
+            generatePrompt();
+        }
+
+        function updateCustomAction() {
+            const container = document.getElementById('customActionContainer');
+            if (roleSelect.value === 'Custom') {
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+            }
+            generatePrompt();
+        }
+
+        function updateCustomAudience() {
+            const container = document.getElementById('customAudienceContainer');
+            if (audienceSelect.value === 'Custom') {
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+            }
+            generatePrompt();
+        }
+
+        // --- GENERATION LOGIC ---
+
+        function generatePrompt() {
+            // 1. Gather Context
+            const category = categorySelect.value === 'Custom' ? (customTopicInput.value || '[Insert Custom Topic]') : categorySelect.value;
+            const role = roleSelect.value === 'Custom' ? (customActionInput.value || '[Insert Custom Action]') : roleSelect.value;
+            const audience = audienceSelect.value === 'Custom' ? (customAudienceInput.value || '[Insert Custom Audience]') : audienceSelect.value;
+            const gender = trainerGenderSelect.value;
+            
+            let pronounClause = "";
+            if (gender === 'he') pronounClause = "repeat what he says";
+            else if (gender === 'she') pronounClause = "repeat what she says";
+            else pronounClause = "repeat what they say";
+
+            const customRules = customInstructionsInput.value;
+            
+            // Gather Checked Constraints
+            const grammarChecks = Array.from(document.querySelectorAll('.grammar-check:checked')).map(cb => cb.value);
+            const styleChecks = Array.from(document.querySelectorAll('.style-check:checked')).map(cb => cb.value);
+
+            // 2. Build Instruction String
+            let prompt = `You are a generator of TOEFL-style "Listen and Repeat" items. 
+Your job is to take a short Service Scenario (e.g., "${category}") and produce a training-style Introduction plus exactly seven customer-facing sentences.
+
+**Inputs:**
+- **Scenario/Topic:** ${category}
+- **Role:** You are training to ${role} ${audience}.
+- **Trainer:** Default to "${gender}" (${pronounClause}).
+
+**Output Structure:**
+Always produce the following two parts in order:
+
+1) **Introduction (1-2 sentences):** Put the test-taker in a training setting. Use this EXACT style:
+   "You are training to ${role} ${audience} in [location]. Listen to your trainer and ${pronounClause}. Repeat only once."
+
+2) **Sentences to Repeat:** Exactly 7 sentences labeled 1-7. These must sound like front-of-house/customer-facing guidance.
+   *Tone:* Polite, helpful, professional. Present tense or imperative preferred.
+
+**Strict Sentence Architecture:**
+Include all of the following steps in order, adhering to word counts:
+
+`;
+
+            // 3. Append Ladder Rules
+            currentLadder.forEach((step, idx) => {
+                const typeData = sentenceTypes.find(t => t.id === step.typeId);
+                const num = idx + 1;
+                prompt += `* **Sentence ${num} (${typeData.label}):**\n`;
+                prompt += `  - *Focus:* ${typeData.desc}\n`;
+                prompt += `  - *Length:* ${step.min}-${step.max} words\n\n`;
+            });
+
+            // 4. Global Targets
+            prompt += `**Grammar & Style Constraints (Must be distributed across the set):**\n`;
+            if (styleChecks.length > 0) {
+                styleChecks.forEach(c => prompt += `- [SAFETY] ${c}\n`);
+            }
+            if (grammarChecks.length > 0) {
+                grammarChecks.forEach(c => prompt += `- [GRAMMAR] ${c}\n`);
+            }
+            
+            if (customRules.trim()) {
+                prompt += `\n**Additional Rules:**\n${customRules}\n`;
+            }
+
+            prompt += `\n**Final Checks:**
+- Ensure the last sentence (#7) is the longest/most complex.
+- Do not include meta-commentary or checklists in the final output.`;
+
+            // 5. Render
+            const safeText = prompt
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/\*\*(.*?)\*\*/g, '<span class="text-indigo-400 font-bold">$1</span>')
+                .replace(/\* (Sentence \d)/g, '<br><span class="text-green-400 font-semibold">* $1</span>');
+
+            outputDisplay.innerHTML = safeText;
+            outputDisplay.dataset.raw = prompt;
+        }
+
+        function copyToClipboard() {
+            const text = outputDisplay.dataset.raw;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('button[onclick="copyToClipboard()"]');
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500');
+                btn.classList.add('bg-green-600', 'hover:bg-green-500');
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.classList.add('bg-indigo-600', 'hover:bg-indigo-500');
+                    btn.classList.remove('bg-green-600', 'hover:bg-green-500');
+                }, 2000);
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>
